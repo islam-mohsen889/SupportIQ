@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated model files
+# Uncomment if models are too large for GitHub
+# models/*.pkl
+# models/*.joblib
+
+# Local data
+# Uncomment if raw datasets should not be uploaded
+# data/raw/*
+
+# OS
+.DS_Store
+Thumbs.db
