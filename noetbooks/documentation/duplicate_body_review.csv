@@ -1,0 +1,17 @@
+﻿row_id,subject,body,type,queue,priority,text,action
+5927,security concern raised regarding data breach,assistance required,Incident,Product Support,low,security concern raised regarding data breach assistance required,drop (conflicting labels)
+9069,modify billing arrangement,assistance required,Change,Billing and Payments,high,modify billing arrangement assistance required,drop (conflicting labels)
+9946,problem with investment analytics tool functionality,"investment analytics tool experiencing issues, affecting data analysis.",Incident,Technical Support,high,"problem with investment analytics tool functionality investment analytics tool experiencing issues, affecting data analysis.",keep (first of group)
+15589,problem with investment analytics tool performance,"investment analytics tool experiencing issues, affecting data analysis.",Incident,Technical Support,high,"problem with investment analytics tool performance investment analytics tool experiencing issues, affecting data analysis.","drop (repeat, same labels)"
+13551,unapproved access tries medical data networks,noted unapproved access tries,Incident,Product Support,low,unapproved access tries medical data networks noted unapproved access tries,keep (first of group)
+15207,unapproved access tries on health records network,noted unapproved access tries,Incident,Product Support,low,unapproved access tries on health records network noted unapproved access tries,"drop (repeat, same labels)"
+6630,management of api integration projects,request for api details,Request,Customer Service,high,management of api integration projects request for api details,keep (first of group)
+10018,management of api integration project,request for api details,Request,Customer Service,high,management of api integration project request for api details,"drop (repeat, same labels)"
+553,protection of medical information,requesting assistance,Change,Product Support,high,protection of medical information requesting assistance,drop (conflicting labels)
+1276,ensuring the security of hospital systems,requesting assistance,Request,Product Support,medium,ensuring the security of hospital systems requesting assistance,drop (conflicting labels)
+7306,concern regarding safety of medical information,seek assistance,Incident,Returns and Exchanges,high,concern regarding safety of medical information seek assistance,drop (conflicting labels)
+14788,issue with medical records system data breach,seek assistance,Incident,Product Support,medium,issue with medical records system data breach seek assistance,drop (conflicting labels)
+2760,effective strategies for hospital system security,seeking assistance,Request,Product Support,medium,effective strategies for hospital system security seeking assistance,drop (conflicting labels)
+6621,data breach in medical records system,seeking assistance,Incident,Product Support,medium,data breach in medical records system seeking assistance,drop (conflicting labels)
+7005,optimizing investments,utilize tensorflow for data analytics in investments,Request,Customer Service,high,optimizing investments utilize tensorflow for data analytics in investments,keep (first of group)
+15992,optimization of investments,utilize tensorflow for data analytics in investments,Request,Customer Service,high,optimization of investments utilize tensorflow for data analytics in investments,"drop (repeat, same labels)"

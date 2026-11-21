@@ -1,0 +1,7 @@
+﻿column_name,description,data_type,role,notes
+subject,Cleaned ticket subject,Text,Input feature,"Empty string allowed when original subject is missing; do not drop ticket for this reason. When reading the CSV use pd.read_csv(..., keep_default_na=False) or fill missing values with an empty string, otherwise empty subjects load as NaN."
+body,Cleaned customer message body,Text,Input feature,Expected non-empty in reviewed English dataset; cleaned conservatively. All text is lowercase.
+type,Ticket category/type label,Categorical,Target,"Observed labels: Incident, Request, Problem, Change."
+queue,Support department/queue label,Categorical,Target,10 observed department labels; preserve original spelling.
+priority,Ticket priority label,Categorical,Target,"Three observed classes: low, medium, high; no remapping performed."
+text,"Combined subject and body, separated by one space",Text,Derived input feature,Use as a candidate single-text input; subject and body are retained separately. All text is lowercase.
