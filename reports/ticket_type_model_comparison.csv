@@ -1,0 +1,4 @@
+model,accuracy,precision_macro,recall_macro,f1_macro,cv_f1_macro
+LinearSVM,0.8983,0.908,0.902,0.9049,0.8893
+LogisticRegression,0.8686,0.879,0.8852,0.8812,0.8663
+ComplementNB,0.7872,0.8762,0.7197,0.7104,0.7046
