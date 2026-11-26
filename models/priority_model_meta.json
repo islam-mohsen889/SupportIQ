@@ -1,0 +1,16 @@
+{
+  "labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "text_sources": [
+    "text"
+  ],
+  "cat_cols": [
+    "type",
+    "queue"
+  ],
+  "num_cols": [],
+  "model": "Linear SVM"
+}
