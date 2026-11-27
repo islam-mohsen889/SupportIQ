@@ -1,5 +1,3 @@
-model,cv_accuracy,cv_f1_macro,test_accuracy,test_f1_macro,test_f1_weighted,seconds
-Linear SVM,0.6755,0.6641,0.7048,0.6964,0.7046,21.3
-Random Forest,0.6425,0.6245,0.6718,0.6625,0.6705,38.0
-Logistic Regression,0.6209,0.6123,0.6335,0.6274,0.6341,33.0
-Baseline (most frequent),0.4051,0.1922,0.4051,0.1922,0.2336,14.1
+Model,Accuracy,Precision,Recall,Macro F1
+Cardiff RoBERTa,0.84,0.7708333333333334,0.7817460317460317,0.7680776014109347
+Horizon Multilingual,0.82,0.8421052631578947,0.8928571428571429,0.8327219369038885
