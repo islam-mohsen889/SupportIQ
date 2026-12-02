@@ -1,8 +1,9 @@
+import os
 import sqlite3
 from pathlib import Path
 
 # The database is a single file in the project root folder.
-DB_PATH = Path(__file__).resolve().parent.parent / "supportiq.db"
+DB_PATH = Path(os.environ.get("SUPPORTIQ_DB") or Path(__file__).resolve().parent.parent / "supportiq.db")
 
 
 def get_connection():

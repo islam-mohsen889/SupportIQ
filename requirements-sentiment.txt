@@ -1,0 +1,4 @@
+# Optional upgrade: more accurate sentiment (RoBERTa). Downloads a model on first use.
+# If installed it is used automatically instead of VADER.
+transformers>=4.40
+torch>=2.2

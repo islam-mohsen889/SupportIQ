@@ -2,7 +2,7 @@ from database.connection import get_connection
 
 
 def save_prediction(ticket_id, ticket_type, predicted_priority, sentiment,
-                    model_version=None, confidence=None, user_id=None):
+                    model_version=None, confidence=None, user_id=None, note="AI analysis"):
     """Save an AI result for a ticket and return its prediction_id.
 
     In the ERD a prediction is linked to a ticket through TICKET_HISTORY ("Generates"),
@@ -27,8 +27,8 @@ def save_prediction(ticket_id, ticket_type, predicted_priority, sentiment,
         conn.execute(
             """INSERT INTO ticket_history
                    (ticket_id, user_id, prediction_id, old_status, new_status, note)
-               VALUES (?, ?, ?, NULL, ?, 'AI analysis')""",
-            (ticket_id, user_id or ticket["user_id"], prediction_id, ticket["status"]),
+               VALUES (?, ?, ?, NULL, ?, ?)""",
+            (ticket_id, user_id or ticket["user_id"], prediction_id, ticket["status"], note),
         )
         conn.commit()
         return prediction_id

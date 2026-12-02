@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local databases (created on first run by `python -m database.seed`; contain real user data)
+*.db
+*.sqlite
+*.sqlite3
+
+# Streamlit secrets / Hugging Face cache
+.streamlit/secrets.toml
+.cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

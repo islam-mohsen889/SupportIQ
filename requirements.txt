@@ -1,6 +1,9 @@
+streamlit>=1.42
+plotly>=5.20
+pandas>=2.0
+numpy>=1.24
+# The .pkl models were trained with this exact version; other versions may fail to load.
 scikit-learn==1.6.1
-pandas
-numpy
-matplotlib
-seaborn
-joblib
+joblib>=1.3
+# Sentiment engine (light, offline). For higher quality see requirements-sentiment.txt
+vaderSentiment>=3.3.2

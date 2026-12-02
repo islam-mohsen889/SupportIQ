@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS tickets (
     subject       TEXT NOT NULL,
     description   TEXT NOT NULL,
     channel       TEXT,
-    status        TEXT NOT NULL DEFAULT 'Open',
+    status        TEXT NOT NULL DEFAULT 'Pending',
     created_at    TEXT DEFAULT CURRENT_TIMESTAMP,
     updated_at    TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(user_id),
@@ -63,3 +63,8 @@ CREATE TABLE IF NOT EXISTS ticket_history (
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (prediction_id) REFERENCES predictions(prediction_id)
 );
+
+-- Indexes: the ticket list joins the latest prediction per ticket; these keep it fast.
+CREATE INDEX IF NOT EXISTS idx_history_ticket_pred ON ticket_history (ticket_id, prediction_id, history_id);
+CREATE INDEX IF NOT EXISTS idx_tickets_user ON tickets (user_id);
+CREATE INDEX IF NOT EXISTS idx_tickets_created ON tickets (created_at);

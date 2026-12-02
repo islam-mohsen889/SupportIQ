@@ -2,7 +2,7 @@
 
 **Project:** SupportIQ  
 **Task:** Model 1 — Ticket Type Classification  
-**Notebook:** `noetbooks/03_Ticket_Type.ipynb`  
+**Notebook:** `notebooks/03_Ticket_Type.ipynb`  
 **Saved model:** `models/ticket_type/ticket_type_model.pkl`
 
 ---
@@ -122,7 +122,7 @@ ticket_type = model.predict([clean_text(ticket_text)])[0]
 
 | File | Description |
 |---|---|
-| `noetbooks/03_Ticket_Type.ipynb` | Full experiment notebook with outputs |
+| `notebooks/03_Ticket_Type.ipynb` | Full experiment notebook with outputs |
 | `models/ticket_type/ticket_type_model.pkl` | Final model (TF-IDF + Linear SVM pipeline) |
 | `models/ticket_type/labels.pkl` | List of class labels |
 | `reports/ticket_type_model_comparison.csv` | Model comparison table |

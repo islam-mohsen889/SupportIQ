@@ -1,7 +1,7 @@
 """Use the trained priority model from the terminal.
 
 Examples:
-  python predict.py --subject "Refund" --description "I was charged twice, need it fixed now"
+  python src/predict.py --subject "Refund" --description "I was charged twice, need it fixed now"
   python predict.py --subject "Login" --description "Cannot sign in" --type Incident --queue "Technical Support"
 """
 import argparse, json, re
@@ -10,7 +10,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]   # project root (models/ lives there)
 model = joblib.load(BASE / "models" / "priority_model.pkl")
 meta = json.load(open(BASE / "models" / "priority_model_meta.json"))
 
