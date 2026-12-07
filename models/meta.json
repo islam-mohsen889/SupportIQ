@@ -1,0 +1,11 @@
+{
+  "labels": [
+    "High",
+    "Medium",
+    "Low"
+  ],
+  "cat_cols": [
+    "type",
+    "queue"
+  ]
+}
