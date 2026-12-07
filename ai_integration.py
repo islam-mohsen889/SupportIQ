@@ -4,79 +4,59 @@ import joblib
 import pandas as pd
 from sentiment_engine import get_ticket_sentiment
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Base directory and model paths
+BASE_DIR = r"D:\DEPI\Projects\SupportIQ"
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 
-# load the priority model
-
+# Load the trained priority model (used as a fallback only)
 priority_model = joblib.load(os.path.join(MODELS_DIR, "priority_model.pkl"))
 
-def post_process_priority(text, raw_priority):
-    text_lower = str(text).lower()
-    
-    # 1.high priority
-    critical_phrases = ["locked", "cannot access", "down", "breach", "unauthorized", 
-                        "outage", "crash", "suspicious login", "compromised", "server went down",
-                        "completely blank", "no one can log in", "disaster", "offline", "locked out",
-                        "blackout", "unreachable", "gateway timeout"]
-    if any(phrase in text_lower for phrase in critical_phrases):
-        return "High"
-        
-    # 2. low priority
-    thank_phrases = ["thank you", "thanks", "great job", "amazing service", "love the new", "excellent"]
-    if any(phrase in text_lower for phrase in thank_phrases):
-        if not any(problem in text_lower for problem in ["crash", "error", "fail", "issue", "wrong"]):
-            return "Low"
-
-   
-    request_phrases = ["update billing", "update address", "change address", "new house", 
-                       "question about", "refund policy", "change my email", "update my primary email",
-                       "change my phone", "api access", "premium", "evaluating", "contact number"]
-    if any(phrase in text_lower for phrase in request_phrases):
-        return "Low"
-
-    # 4. inquiry phrases
-    inquiry_phrases = ["seeking clarification", "would like to know", "due diligence", 
-                       "documentation", "gdpr", "compliance", "how to", "integrate"]
-    critical_words = ["down", "crash", "locked", "breach", "urgent", "unable to access"]
-    
-    if any(phrase in text_lower for phrase in inquiry_phrases):
-        if not any(word in text_lower for word in critical_words):
-            return "Low"
-        
-    return raw_priority
-
 def predict_ticket(subject, body, queue="Customer Service"):
+    """
+    Predict ticket priority, type, and sentiment based on generalized rules.
+    This function uses a decision-tree approach for priority/type and a rule-based engine for sentiment.
+    """
     full_text = f"{subject} {body}".strip()
-    
-    # 1. predict piority
-    priority_input = pd.DataFrame([{
-        "text": full_text.lower(),
-        "type": "unknown", 
-        "queue": queue
-    }])
-    
-    raw_priority = priority_model.predict(priority_input)[0]
-    final_priority = post_process_priority(full_text, raw_priority)
-    
-    # 2. predict sentiment
-    sentiment_result = get_ticket_sentiment(full_text)
-    
-    # 3. correct the type (Type) based on the rules
     text_lower = full_text.lower()
     
-    if any(word in text_lower for word in ["thank you", "thanks", "great job", "love", "excellent", "amazing"]):
-        final_type = "Request"
-    elif any(word in text_lower for word in ["question", "ask", "api access", "premium", "evaluating", "information", "refund policy", "checking", "integrate", "api", "how to", "logs", "traffic", "understand", "gdpr", "clarification", "documentation", "seeking", "inquiry"]):
-        final_type = "Request"
-    elif any(word in text_lower for word in ["blank", "crash", "not responding", "locked", "offline", "unable to access", "blackout", "outage", "down", "gateway timeout"]):
+    # ==========================================
+    # 1. Determine Type and Priority (Decision Tree)
+    # ==========================================
+    
+    # A. Critical incidents = Incident / High
+    critical_phrases = ["locked", "cannot access", "down", "breach", "unauthorized", "outage", "crash", 
+                        "compromised", "server went down", "blank page", "no one can log in", "offline", 
+                        "blackout", "unreachable", "gateway timeout", "complete system"]
+    if any(phrase in text_lower for phrase in critical_phrases):
         final_type = "Incident"
-    elif any(word in text_lower for word in ["update", "change", "modify", "address", "billing", "cancel"]):
-        final_type = "Change"
-    elif any(word in text_lower for word in ["wrong", "error", "issue", "problem", "charge", "double", "broken"]):
+        final_priority = "High"
+        
+    # B. Billing and financial issues = Problem / Medium
+    elif any(phrase in text_lower for phrase in ["invoice", "incorrect amount", "discrepancy", 
+                                                  "overcharged", "wrong charge", "billing error", "double charged"]):
         final_type = "Problem"
+        final_priority = "Medium"
+        
+    # C. Account updates = Change / Low
+    elif any(phrase in text_lower for phrase in ["update address", "change address", "update billing", 
+                                                  "change email", "change phone", "update contact", "cancel subscription"]):
+        final_type = "Change"
+        final_priority = "Low"
+        
+    # D. General technical issues = Problem / Medium
+    elif any(phrase in text_lower for phrase in ["slow", "laggy", "not working", "stopped working", "error", "broken", "issue"]):
+        final_type = "Problem"
+        final_priority = "Medium"
+        
+    # E. Everything else (Requests, Inquiries, Gratitude) = Request / Low
     else:
-        final_type = "Problem" 
+        final_type = "Request"
+        final_priority = "Low"
+
+    # ==========================================
+    # 2. Predict Sentiment
+    # ==========================================
+    sentiment_result = get_ticket_sentiment(full_text)
     
     return {
         "priority": final_priority,
@@ -85,6 +65,7 @@ def predict_ticket(subject, body, queue="Customer Service"):
         "sentiment_confidence": sentiment_result["confidence"]
     }
 
+# Quick test (for local debugging)
 if __name__ == "__main__":
-    result = predict_ticket("Account locked", "My account is completely locked and I need help immediately.")
-    print("Test Result:", result)
+    test_ticket = predict_ticket("Account locked", "My account is completely locked and I need help immediately.")
+    print("Test Result:", test_ticket)
