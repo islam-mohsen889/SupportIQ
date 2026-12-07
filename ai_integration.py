@@ -4,7 +4,7 @@ import joblib
 import pandas as pd
 from sentiment_engine import get_ticket_sentiment
 
-BASE_DIR = r"D:\DEPI\Projects\SupportIQ"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODELS_DIR = os.path.join(BASE_DIR, "models")
 
 # load the priority model
